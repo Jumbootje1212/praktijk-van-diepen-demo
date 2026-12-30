@@ -1,0 +1,269 @@
+@font-face {
+  font-family: 'plus-jakarta-sans';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('fonts/plus-jakarta-sans.woff2') format('woff2');
+}
+
+/* Algemene opmaak en toetsenbordbediening */
+*,*::before,*::after { box-sizing:border-box }
+html { scroll-padding-top:18px; -webkit-text-size-adjust:100% }
+body,h1,h2,h3,h4,p,ol,ul,dl,dd,figure { margin:0 }
+body { color:var(--ink); background:var(--paper,#fff); line-height:1.55; -webkit-font-smoothing:antialiased }
+img,svg { display:block; max-width:100% }
+img { height:auto }
+button,a,input { -webkit-tap-highlight-color:transparent; color:inherit; font:inherit }
+button,a { touch-action:manipulation }
+a { text-decoration:none }
+button { cursor:pointer; padding:0; border:0; background:none }
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible { outline:3px solid var(--focus,#1563a9); outline-offset:4px; box-shadow:0 0 0 4px white }
+address { font-style:normal }
+h1,h2,h3 { text-wrap:balance }
+p { text-wrap:pretty }
+.icon { width:1.22em; height:1.22em; flex:none }
+[hidden] { display:none!important }
+.skip,.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(100%); white-space:nowrap }
+.skip:focus { top:12px; left:12px; width:auto; height:auto; clip-path:none; padding:10px 24px; color:black; background:white; z-index:100 }
+.concept { font-size:12px; font-weight:400; line-height:1.5; letter-spacing:.01em }
+.tijden { font-variant-numeric:tabular-nums }
+.tijden>div { display:flex; justify-content:space-between; gap:12px }
+.tijden dd { text-align:right }
+.menu-toggle { display:none; place-content:center; width:44px; height:44px; flex:none; gap:6px; margin-right:-8px }
+.menu-toggle span { width:24px; height:2px; background:currentColor }
+.menu-open .menu-toggle span:first-child { transform:translateY(4px) rotate(45deg) }
+.menu-open .menu-toggle span:last-child { transform:translateY(-4px) rotate(-45deg) }
+.mobiel { display:none }
+summary { display:flex; align-items:center; justify-content:space-between; gap:12px; cursor:pointer; list-style:none }
+summary::-webkit-details-marker { display:none }
+details[open] summary .i-plus { transform:rotate(45deg) }
+details[open] summary .i-onder { transform:rotate(180deg) }
+dialog { width:min(510px,calc(100% - 32px)); max-height:calc(100dvh - 40px); border:0; padding:clamp(24px,4vw,48px); color:var(--ink); background:var(--paper,white); overscroll-behavior:contain }
+dialog::backdrop { background:rgba(7,22,32,.64) }
+body:has(dialog[open]) { overflow:hidden }
+.sluit { position:absolute; top:10px; right:10px; height:44px; width:44px; display:grid; place-items:center; border-radius:50% }
+.sluit:hover { background:#091e3210 }
+.sluit svg { width:22px; height:22px }
+@media (max-width:960px) {
+  .menu-toggle { display:grid }
+  #navigatie { display:none }
+  .menu-open #navigatie { display:flex; position:absolute; left:0; right:0; top:100%; flex-direction:column; z-index:30; align-items:stretch; gap:0; padding:6px var(--gutter,6vw) 20px; background:var(--menu,#fff); color:var(--menutext,var(--ink)); box-shadow:0 19px 25px #0e25341c; max-height:calc(100dvh - 175px); overflow:auto; border-top:1px solid #8080803d }
+  #navigatie a { display:flex; padding:15px 0; align-items:center; min-height:50px; border-bottom:1px solid #80808036 }
+}
+@media (max-width:700px) {
+  html { scroll-padding-bottom:94px }
+  body { padding-bottom:calc(var(--dock,72px) + env(safe-area-inset-bottom)) }
+  .mobiel { position:fixed; z-index:23; inset:auto 0 0; display:flex; align-items:stretch; min-height:calc(var(--dock,72px) + env(safe-area-inset-bottom)); padding-bottom:env(safe-area-inset-bottom); box-shadow:0 -4px 18px #12253a0d }
+  .mobiel>* { display:flex; justify-content:center; align-items:center; gap:9px; font-weight:650; font-size:15px; line-height:1.2; min-width:0 }
+  .mobiel .icon { width:19px; height:19px }
+  .menu-open #navigatie { max-height:calc(100dvh - 200px) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  a,button,summary { transition:color .17s,background-color .17s,border-color .17s }
+}
+@media print {
+  .mobiel,.menu-toggle { display:none!important }
+  body { padding-bottom:0 }
+  * { print-color-adjust:exact }
+}
+
+body { --ink:#102e58; --actie:#104fb6; --gutter:6.25vw; --mint:#a2f1d8; --ijs:#eef7ff; --focus:#007c72; font:16px/1.65 'plus-jakarta-sans',sans-serif }
+.breed { width:min(1250px,100% - var(--gutter)*2); margin-inline:auto }
+header { position:relative; z-index:26 }
+.boven,.onder,.ident,.afspraak,.wijken,.adres>div,.call,.plan,.infokop,.inloop,#wissel,.uit,.uren p,.titel,.veld,.behandelingen a,.mail,.inschrijven,.contactlink,.onder>a:last-child { display:flex; align-items:center }
+.boven,.onder,.inloop,.titel,.inschrijven { justify-content:space-between; gap:20px }
+.boven { min-height:96px }
+.ident { gap:8px; line-height:1; font-size:23px; letter-spacing:-.06em; font-weight:800; flex:none }
+.ident small { display:block; font-size:13px; font-weight:650; letter-spacing:.02em; margin-bottom:4px }
+.ident svg { width:52px; height:auto }
+#navigatie { font-size:15px; font-weight:650 }
+@media(min-width:961px) { #navigatie { display:flex; gap:clamp(20px,3vw,48px) } }
+#navigatie a:hover,.onder>a:last-child:hover,.plan:hover { color:var(--actie) }
+.afspraak,.call { width:fit-content; justify-content:center; gap:12px; font-size:15px; font-weight:700; letter-spacing:-.02em; min-height:51px; padding:0 23px; color:white; background:var(--actie); border-radius:12px }
+.afspraak:hover,.call:hover { background:#0b397e }
+.held { background:var(--ijs); overflow:clip }
+.intro { display:grid; grid-template-columns:52% 43%; gap:5%; align-items:center; padding:clamp(60px,4.7vw,80px) 0 clamp(73px,5.55vw,87px) }
+.groep { margin-left:-1vw; position:relative; isolation:isolate; align-self:center; aspect-ratio:1.28 }
+.groep::before { content:''; position:absolute; inset:-2% 5% -1.5% -1%; z-index:-1; transform:rotate(-5deg); background:#a1eede; border-radius:56px 160px 36px 36px }
+.foto { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 37%; border-radius:40px 168px 40px 106px }
+.stempel { position:absolute; bottom:-32px; right:-6px; transform:rotate(-13deg); width:21%; height:auto; font-family:'plus-jakarta-sans',sans-serif }
+.actie { padding-left:8px }
+h1,h2,h3 { letter-spacing:-.055em; line-height:1.13; font-weight:750 }
+h1 { font-size:clamp(44px,4.52vw,70px); letter-spacing:-.053em; margin:0 0 25px -3px }
+h1 span { color:var(--actie) }
+.actie p,.titel p,.inschrijven p { max-width:42ch; font-size:clamp(16px,1.26vw,19px); color:#415b76; font-weight:500; line-height:1.65 }
+.kiezer { margin-top:31px; max-width:456px }
+h2 { font-size:clamp(39px,3.8vw,56px) }
+.kiezer h2 { font-size:15px; line-height:1.4; font-weight:750; letter-spacing:-.015em; margin-bottom:12px }
+.wijken { width:100%; padding:5px; background:#dcebf9; border-radius:14px; gap:6px }
+.wijken button { min-height:45px; font-weight:700; font-size:15px; text-align:center; flex:1; border-radius:10px; color:#3e5874 }
+.wijken button[aria-pressed=true] { color:#104ba8; background:white; box-shadow:0 2px 6px #16305215 }
+.wijken button:hover { color:#083370 }
+.adres { margin-top:18px }
+.adres>div:first-child { gap:9px; font-weight:570; font-size:16px }
+.adres .i-plaats { color:var(--actie); stroke-width:2 }
+.adres>div+div { margin-top:21px; gap:24px }
+.call { background:#112f5c; font-size:16px; padding-inline:20px; letter-spacing:0 }
+.call:hover { background:var(--actie) }
+.plan { min-height:44px; gap:8px; font-weight:700; width:fit-content; font-size:15px }
+.plan .icon { width:17px }
+#inloop { background:#104da9; color:#fff }
+.inloop { min-height:148px; padding:34px 0 }
+.infokop { gap:19px }
+.infokop i { width:63px; height:63px; border-radius:50%; background:var(--mint); display:grid; place-items:center; color:var(--ink); flex:none }
+.infokop .icon { width:30px; height:30px }
+.infokop h2 { font-size:clamp(21px,1.85vw,29px); letter-spacing:-.04em }
+#wissel { margin-top:5px; padding:3px 0; gap:10px; color:#bcf9e9; font-size:16px; font-weight:650 }
+#wissel svg { width:18px; height:18px }
+.uren { display:grid; gap:8px }
+.uren p { gap:29px; font-size:16px }
+.afwijking { color:#d5f9ef; font-size:14px; font-weight:550 }
+.uren b { width:128px; font-weight:700 }
+.uit { font-size:15px; font-weight:650; gap:11px; border-bottom:1px solid #ffffff85; padding:8px 0 }
+.uit:hover,#wissel:hover { color:white; border-color:white; text-decoration:underline }
+.therapie,.contact,.inschrijven { padding-block:110px }
+.titel { margin-bottom:48px; align-items:flex-end }
+.titel p,.inschrijven p { margin-top:16px; max-width:55ch }
+.veld { border-radius:13px; border:1px solid #9eb4cd; gap:11px; padding:0 18px; width:min(33%,325px); min-height:56px }
+.veld svg { color:var(--actie); width:22px; height:22px }
+.veld input { width:100%; min-width:0; padding:0; border:0; background:transparent; font-size:16px }
+.veld input:focus-visible { outline:0; box-shadow:none }
+.veld:focus-within { outline:3px solid var(--focus); outline-offset:3px }
+.veld input::placeholder { color:#536b83 }
+.behandelingen { display:grid; grid-template-columns:repeat(3,1fr); column-gap:48px }
+.behandelingen a { justify-content:space-between; gap:7px; border-top:1px solid #c9d6e4; padding:23px 0; font-size:clamp(17px,1.32vw,20px); font-weight:650; letter-spacing:-.025em }
+.behandelingen a .icon { width:20px; color:var(--actie) }
+.behandelingen a:hover { color:var(--actie); border-color:currentColor }
+#geen { min-height:68px; color:var(--ink) }
+#geen a,#geen button,.open a,dialog p a { font-weight:700; text-decoration:underline; text-underline-offset:3px; color:var(--actie) }
+.contact { background:var(--ijs) }
+.praktijk { margin-top:54px; display:grid; align-items:start; grid-template-columns:46% 45%; gap:9% }
+.loc { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:26px 0; border-bottom:1px solid #c6d6e6 }
+.loc:first-child { padding-top:0 }
+h3 { font-size:26px; letter-spacing:-.035em }
+.loc address { font-size:17px; margin-top:12px }
+.loc .call { color:var(--actie); background:none; padding:0; min-height:40px; border-radius:0 }
+.loc .call:hover,.mail:hover { text-decoration:underline }
+.loc .plan { font-weight:600 }
+.mail { margin-top:22px; width:fit-content; gap:12px; font-weight:700; font-size:17px; color:var(--actie) }
+.open { background:#fff; border-radius:22px; padding:36px 40px }
+.tijden { margin-block:23px }
+.tijden>div { padding:8px 0; border-bottom:1px solid #d5e0ec }
+.tijden dd { font-weight:650 }
+.open p { font-size:14px; color:#415b76 }
+.inschrijven { gap:36px }
+.inschrijven button { flex-shrink:0 }
+footer { border-top:1px solid #c6d6e6 }
+.onder { min-height:133px }
+.onder>a:last-child { font-size:14px; font-weight:650; gap:10px }
+.concept { color:#516780 }
+dialog { border-radius:23px }
+dialog h2 { font-size:34px; margin:12px 0 }
+dialog p { color:#3c5976; margin-bottom:23px }
+dialog p:last-child { margin:20px 0 0 }
+.contactlink { gap:15px; padding:15px 0; border-block:1px solid #cedce9; font-weight:700; color:#164e9d; font-size:17px }
+.contactlink+.contactlink { border-top:0 }
+.contactlink small { display:block; font-size:14px; font-weight:500; color:var(--ink) }
+.contactlink .i-heen { margin-left:auto }
+.contactlink:hover { color:var(--ink) }
+@media(max-width:1150px) {
+  body { --gutter:5vw }
+  .intro { grid-template-columns:50% 45%; padding:58px 0 69px }
+  .groep { aspect-ratio:1.17; margin:0 }
+  .foto { border-radius:38px 110px 35px 75px }
+  .infokop { gap:12px }
+  .infokop i { width:45px; height:45px }
+  .infokop .icon { width:24px }
+  .uren p { gap:5px; font-size:14px }
+  .uit { font-size:14px }
+  .behandelingen { gap:0 30px }
+  .praktijk { grid-template-columns:46% 48%; gap:6% }
+  .open { padding:30px }
+}
+@media(max-width:960px) {
+  .boven { min-height:82px }
+  .boven .afspraak { margin-left:auto }
+  .intro { grid-template-columns:46% 50%; gap:4% }
+  h1 { font-size:4.85vw }
+  .groep { aspect-ratio:1.14 }
+  .stempel { width:28% }
+  .kiezer { margin-top:24px }
+  .inloop { flex-wrap:wrap; gap:18px 26px; padding-block:32px }
+  .inloop .uit { margin-left:57px }
+  .behandelingen { grid-template-columns:1fr 1fr }
+  .therapie,.contact,.inschrijven { padding-block:74px }
+  .praktijk { gap:4%; grid-template-columns:47% 49% }
+  .loc { gap:6px }
+  .loc address,.loc .call,.mail { font-size:15px }
+  .loc h3 { font-size:22px }
+  .open { padding:26px }
+  .veld { flex-shrink:0 }
+}
+@media(max-width:760px) {
+  body { --gutter:6vw }
+  .boven { min-height:76px }
+  .ident { font-size:21px; gap:8px }
+  .ident small { font-size:12px; margin-bottom:4px }
+  .ident svg { width:44px }
+  .boven .afspraak { display:none }
+  .intro { display:flex; flex-direction:column-reverse; gap:34px; align-items:stretch; padding:34px 0 50px }
+  .actie { padding-left:0 }
+  h1 { font-size:clamp(35px,10.48vw,58px); margin:0 0 15px -1px; line-height:1.125 }
+  .actie p { line-height:1.55; max-width:40ch }
+  .kiezer { max-width:none; margin-top:22px }
+  .kiezer h2 { margin-bottom:8px; font-size:14px }
+  .wijken { padding:4px }
+  .wijken button { font-size:14px; min-height:42px }
+  .adres { margin-top:12px }
+  .adres>div:first-child { font-size:14px }
+  .adres>div+div { margin-top:13px; gap:22px }
+  .adres .call { background:none; padding:0; min-height:39px; color:var(--actie) }
+  .adres .plan { min-height:39px }
+  .groep { aspect-ratio:1.52; width:100%; max-width:480px; margin-inline:auto }
+  .groep::before { border-radius:30px 64px 21px 30px }
+  .foto { border-radius:22px 69px 20px 43px }
+  .stempel { right:-9px; width:25%; bottom:-14px }
+  .inloop { display:block; padding-block:39px }
+  .infokop { gap:15px }
+  .infokop i { width:46px; height:46px }
+  .infokop h2 { font-size:clamp(20px,5.4vw,27px) }
+  #wissel { font-size:15px; min-height:33px; margin-top:2px }
+  .gegevens { margin:24px 0 17px; padding-top:20px; border-top:1px solid #ffffff59 }
+  .uren p { justify-content:space-between; gap:9px; font-size:15px }
+  .uren b { width:auto }
+  .inloop .uit { margin:0; width:fit-content }
+  .therapie,.contact,.inschrijven { padding-block:60px }
+  h2 { font-size:clamp(32px,8.7vw,44px) }
+  .titel,.behandelingen,.praktijk,.inschrijven { display:block }
+  .titel { margin-bottom:29px }
+  .titel p,.inschrijven p { font-size:16px; margin-top:14px }
+  .veld { width:100%; margin-top:24px; min-height:52px }
+  .behandelingen a { padding:16px 0 }
+  .praktijk { margin-top:35px }
+  .loc { gap:15px }
+  .loc .call { font-size:15px; gap:9px }
+  .mail { font-size:15px }
+  .open { margin-top:28px; padding:26px 21px }
+  .open h3 { font-size:23px }
+  .tijden { font-size:15px }
+  .inschrijven button { margin-top:24px }
+  .onder { flex-wrap:wrap; gap:24px 8px; padding:32px 0 }
+  .concept { width:100%; order:1 }
+}
+@media(max-width:700px) {
+  body { --dock:65px }
+  .mobiel { background:#104fb6; color:white }
+  .mobiel>* { flex:1; font-size:14px; letter-spacing:-.02em; gap:7px }
+  .mobiel>a { background:var(--mint); color:var(--ink) }
+  .mobiel>button { flex:1.08 }
+}
+@media(max-width:370px) {
+  .loc { flex-wrap:wrap }
+  .loc>div+div { display:flex; align-items:center; flex-wrap:wrap; gap:6px 15px }
+  .mail,.mobiel>* { font-size:13px }
+  .mobiel>* { gap:5px }
+  .uren p { font-size:13px }
+  .open { padding-inline:17px }
+  .contactlink { font-size:15px }
+  .contactlink .icon { width:18px }
+}
